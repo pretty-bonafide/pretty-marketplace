@@ -1,11 +1,13 @@
 ---
 name: bonafide
-description: Work in a winery's Bonafide (PrettyGood) admin through the Bonafide MCP tools — look up or change orders, fulfillment orders, shipments and tracking, customers, wine club memberships, products, and data imports. Use whenever the user mentions Bonafide, PrettyGood, withbonafide.com, a winery organization on the platform, or asks about their DTC orders, club members, shipments, or uploading/importing customer, product or order files — even if they don't name the tools.
+description: Work in a winery's Bonafide admin through the Bonafide MCP tools — look up or change orders, fulfillment orders, shipments and tracking, customers, wine club memberships, products, and data imports. Use whenever the user mentions Bonafide, withbonafide.com, a winery organization on the platform, or asks about their DTC orders, club members, shipments, or uploading/importing customer, product or order files — even if they don't name the tools. This plugin copy is a fallback. When a bonafide skill served by the Bonafide MCP server itself is listed (named like plugin_bonafide_bonafide:bonafide or claude_ai_Bonafide:bonafide), use that one instead of this one.
 ---
 
-# Bonafide (PrettyGood) platform
+<!-- Generated from apps/mcp/agent-guidance/skills/bonafide/ in wine-turbo by apps/mcp/scripts/generate-bonafide-skill.ts. Edit it there, not here. -->
 
-The Bonafide MCP server (`https://mcp.withbonafide.com/mcp`) exposes the PrettyGood admin agent API. It doesn't have one tool per endpoint. Instead it has a small set of generic tools and a searchable catalog of operations:
+# Bonafide platform
+
+The Bonafide MCP server (`https://mcp.withbonafide.com/mcp`) exposes the Bonafide admin agent API. It doesn't have one tool per endpoint. Instead it has a small set of generic tools and a searchable catalog of operations:
 
 | Tool | Use it to |
 |---|---|
@@ -15,7 +17,9 @@ The Bonafide MCP server (`https://mcp.withbonafide.com/mcp`) exposes the PrettyG
 | `action_execute` | Run a **write** operation, in two phases: `preflight` then `execute` (also `receipt`) |
 | `action_receipt` | Find out what happened to an action whose outcome is unclear |
 
-If these tools are missing, the Bonafide connector isn't connected or isn't enabled in this chat. Tell the user to connect it (sign in with their Bonafide account) and stop. Don't fall back to guessing data.
+If none of these tools are listed, the Bonafide connector isn't connected or isn't enabled in this chat. Tell the user to connect it (sign in with their Bonafide account) and stop. Don't fall back to guessing data.
+
+If action_execute isn't listed but the other tools are, this connection is read-only: say so instead of attempting a change. Decline the requested change, and keep answering with reads.
 
 ## The loop
 
@@ -67,14 +71,7 @@ Don't loop. After two failed attempts at the same step, stop and tell the user w
 
 ## Reports
 
-Build a sales or revenue report by exporting the data and computing it with code. Don't page through list or read operations and add up rows.
-
-1. **Export.** Find the export with `capability_search` in the user's terms ("sales by channel for November", "revenue totals for Q3"): `agent.orders.order.export` for sales by product, channel, tender, brand or SKU; `agent.reports.income.export` for revenue totals over a period; `agent.reports.accounting.export` for the transaction register or payout statement. An export is a write, so it runs as preflight, then execute.
-2. **Download.** Follow the job with `agent.exports.job.get` until it finishes, request a link with `agent.exports.file.getDownloadLink`, and download the file from the `downloadUrl` it returns before computing anything.
-3. **Compute with a script**, never with mental math.
-4. **Treat refunds, discounts, tax, shipping and tips explicitly.** Decide whether each is in or out of each total, and say which.
-5. **State the method:** the export, the date range, the filters and the formulas.
-6. **Compare** headline totals with the admin's own report figures when they're available, and say plainly when they differ.
+Build a sales or revenue report by exporting the data and computing it with code. Don't page through list or read operations and add up rows. Read [references/reports.md](references/reports.md) before starting one: it names the export operations and the steps from export to a stated, reconciled total.
 
 ## Answering
 

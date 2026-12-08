@@ -8,6 +8,9 @@ Lets Claude operate wineries on the Bonafide (PrettyGood) platform. It can look 
 |---|---|
 | `.mcp.json` | Connects to the Bonafide MCP server at `https://mcp.withbonafide.com/mcp` |
 | `skills/bonafide/SKILL.md` | How Claude should use the server: pick the organization, search for the operation, read, and run writes as preflight then execute |
+| `skills/bonafide/references/reports.md` | How to build a sales or revenue report: export the data, then compute with code |
+
+The Bonafide MCP server also serves this skill itself, to clients that load skills from MCP servers (Claude Code 2.1.331 or later, and Claude on the web). There it is named like `plugin_bonafide_bonafide:bonafide`, and the plugin's copy defers to it. The plugin's copy is the fallback for clients that don't. It is generated from the server's source, in wine-turbo's `apps/mcp/agent-guidance/skills/bonafide/`, by `apps/mcp/scripts/generate-bonafide-skill.ts --plugin-dir plugins/bonafide`, so edit it there rather than here.
 
 ## Connecting
 
