@@ -1,13 +1,13 @@
 ---
 name: bonafide
-description: Work in a winery's Bonafide (PrettyGood) admin through the Bonafide MCP tools — look up or change orders, fulfillment orders, shipments and tracking, customers, wine club memberships, products, and data imports. Use whenever the user mentions Bonafide, PrettyGood, withbonafide.com, a winery organization on the platform, or asks about their DTC orders, club members, shipments, or uploading/importing customer, product or order files — even if they don't name the tools. This plugin copy is a fallback. When a bonafide skill served by the Bonafide MCP server itself is listed (named like plugin_bonafide_bonafide:bonafide or claude_ai_Bonafide:bonafide), use that one instead of this one.
+description: Work in a winery's Bonafide admin through the Bonafide MCP tools — look up or change orders, fulfillment orders, shipments and tracking, customers, wine club memberships, products, and data imports. Use whenever the user mentions Bonafide, withbonafide.com, a winery organization on the platform, or asks about their DTC orders, club members, shipments, or uploading/importing customer, product or order files — even if they don't name the tools. This plugin copy is a fallback. When a bonafide skill served by the Bonafide MCP server itself is listed (named like plugin_bonafide_bonafide:bonafide or claude_ai_Bonafide:bonafide), use that one instead of this one.
 ---
 
 <!-- Generated from apps/mcp/agent-guidance/skills/bonafide/ in wine-turbo by apps/mcp/scripts/generate-bonafide-skill.ts. Edit it there, not here. -->
 
-# Bonafide (PrettyGood) platform
+# Bonafide platform
 
-The Bonafide MCP server (`https://mcp.withbonafide.com/mcp`) exposes the PrettyGood admin agent API. It doesn't have one tool per endpoint. Instead it has a small set of generic tools and a searchable catalog of operations:
+The Bonafide MCP server (`https://mcp.withbonafide.com/mcp`) exposes the Bonafide admin agent API. It doesn't have one tool per endpoint. Instead it has a small set of generic tools and a searchable catalog of operations:
 
 | Tool | Use it to |
 |---|---|
