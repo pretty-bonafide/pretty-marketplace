@@ -1,6 +1,6 @@
 {
   "name": "bonafide",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Operate wineries on the Bonafide (PrettyGood) platform: orders, customers, wine club, shipments and imports",
   "author": {
     "name": "PrettyGood"
