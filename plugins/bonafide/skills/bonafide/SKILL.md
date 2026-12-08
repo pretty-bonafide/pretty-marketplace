@@ -17,7 +17,9 @@ The Bonafide MCP server (`https://mcp.withbonafide.com/mcp`) exposes the PrettyG
 | `action_execute` | Run a **write** operation, in two phases: `preflight` then `execute` (also `receipt`) |
 | `action_receipt` | Find out what happened to an action whose outcome is unclear |
 
-If these tools are missing, the Bonafide connector isn't connected or isn't enabled in this chat. Tell the user to connect it (sign in with their Bonafide account) and stop. Don't fall back to guessing data.
+If none of these tools are listed, the Bonafide connector isn't connected or isn't enabled in this chat. Tell the user to connect it (sign in with their Bonafide account) and stop. Don't fall back to guessing data.
+
+If action_execute isn't listed but the other tools are, this connection is read-only: say so instead of attempting a change. Decline the requested change, and keep answering with reads.
 
 ## The loop
 
